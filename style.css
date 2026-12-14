@@ -1684,3 +1684,53 @@ h1 em {
         grid-auto-rows: 245px;
     }
 }
+
+
+/* =========================================
+   26. GOLDEN SECTION DIVIDERS
+========================================= */
+.section-padding {
+    position: relative;
+}
+
+.section-padding::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(180px, 34%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--antique-gold) 22%,
+        var(--antique-gold) 78%,
+        transparent
+    );
+    opacity: 0.85;
+}
+
+.section-padding::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%) rotate(45deg);
+    border: 1px solid var(--antique-gold);
+    background: var(--cream);
+}
+
+@media (max-width: 760px) {
+    .section-padding::before {
+        width: 130px;
+    }
+
+    .section-padding::after {
+        width: 6px;
+        height: 6px;
+        top: -2.5px;
+    }
+}
