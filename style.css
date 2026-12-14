@@ -1595,3 +1595,11 @@ h1 em {
         font-size: 13px;
     }
 }
+
+
+/* Home anchor: keep the top destination clear of sticky navigation */
+#home {
+    display: block;
+    height: 0;
+    scroll-margin-top: 0;
+}
