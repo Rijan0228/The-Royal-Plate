@@ -917,12 +917,13 @@ h1 em {
 }
 
 .footer-brand img {
-    width: 75px;
-    height: 75px;
+    display: block;
+    width: min(100%, 270px);
+    height: auto;
     object-fit: contain;
     margin-bottom: 17px;
-    background: var(--cream);
-    border-radius: 50%;
+    background: transparent;
+    border-radius: 0;
 }
 
 .footer-brand h2 {
