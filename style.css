@@ -1603,3 +1603,52 @@ h1 em {
     height: 0;
     scroll-margin-top: 0;
 }
+
+
+/* =========================================
+   25. FLOATING BACK TO TOP BUTTON
+========================================= */
+.back-to-top {
+    position: fixed;
+    right: clamp(16px, 3vw, 34px);
+    bottom: clamp(16px, 3vw, 34px);
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: var(--antique-gold, #C3A16B);
+    color: #2b1c13;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.24);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    background: #dfbd85;
+    color: #2b1c13;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid var(--warm-ivory, #F0E5D3);
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+        right: 14px;
+        bottom: 14px;
+    }
+}
