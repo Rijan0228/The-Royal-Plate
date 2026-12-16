@@ -792,12 +792,9 @@
                 We would love to hear your feedback.
             </p>
 
-            <form
-                action="https://formspree.io/f/xjykpqlb"
-                method="POST">
+            <form id="review-form" action="https://formspree.io/f/xjykpqlb" method="POST">
 
                 <input type="hidden" name="_subject" value="New Royal Plate Customer Review">
-                <input type="hidden" name="_next" value="https://rijan0228.github.io/The-Royal-Plate/thank-you.html">
 
                 <div class="form-group">
                     <label for="review-name">Your Name</label>
@@ -844,6 +841,8 @@
                 <button type="submit" class="button button-dark">
                     SUBMIT YOUR REVIEW
                 </button>
+
+                            <p id="review-form-status" class="form-description" role="status" aria-live="polite"></p>
 
             </form>
 
@@ -1032,6 +1031,47 @@
 
 </footer>
 
+
+
+
+<script>
+(function () {
+    const reviewForm = document.getElementById("review-form");
+    const statusMessage = document.getElementById("review-form-status");
+
+    if (!reviewForm || !statusMessage) return;
+
+    reviewForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = reviewForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "SENDING...";
+        statusMessage.textContent = "";
+
+        try {
+            const response = await fetch(reviewForm.action, {
+                method: "POST",
+                body: new FormData(reviewForm),
+                headers: { "Accept": "application/json" }
+            });
+
+            if (response.ok) {
+                reviewForm.reset();
+                statusMessage.textContent = "Thank you! Your review has been submitted successfully.";
+            } else {
+                statusMessage.textContent = "Sorry, your review could not be sent. Please try again.";
+            }
+        } catch (error) {
+            statusMessage.textContent = "Connection issue. Please check your internet and try again.";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    });
+})();
+</script>
 
 </body>
 </html>
