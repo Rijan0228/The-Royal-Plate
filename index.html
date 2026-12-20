@@ -11,7 +11,7 @@
 
     <meta name="theme-color" content="#3B281E">
 
-    <link rel="icon" type="image/png" href="images/royal-plate-monogram.svg">
+    <link rel="icon" type="image/svg+xml" href="images/royal-plate-monogram.svg">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1035,6 +1035,31 @@
 
 
 <script>
+/* Keep broken remote images from leaving empty cards on slower or restricted networks. */
+(function () {
+    const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+      <rect width="600" height="400" fill="#3B281E"/>
+      <rect x="24" y="24" width="552" height="352" fill="none" stroke="#C3A16B" stroke-width="2"/>
+      <path d="M220 185h160M240 205h120" stroke="#C3A16B" stroke-width="2" opacity=".8"/>
+      <text x="300" y="160" fill="#F0E5D3" text-anchor="middle" font-family="Georgia,serif" font-size="34">THE ROYAL PLATE</text>
+      <text x="300" y="245" fill="#C3A16B" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">IMAGE UNAVAILABLE</text>
+    </svg>`;
+    const fallbackUrl = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackSvg);
+
+    document.querySelectorAll("img").forEach(function (image) {
+        function useFallback() {
+            if (image.dataset.fallbackApplied === "true") return;
+            image.dataset.fallbackApplied = "true";
+            image.src = fallbackUrl;
+        }
+
+        image.addEventListener("error", useFallback, { once: true });
+        if (image.complete && image.naturalWidth === 0) useFallback();
+    });
+})();
+</script>
+
+<script>
 (function () {
     const reviewForm = document.getElementById("review-form");
     const statusMessage = document.getElementById("review-form-status");
@@ -1045,6 +1070,13 @@
         event.preventDefault();
 
         const submitButton = reviewForm.querySelector('button[type="submit"]');
+        if (!submitButton) return;
+
+        if (window.location.protocol === "file:") {
+            statusMessage.textContent = "Please use the published HTTPS website to submit a review. A local file preview cannot send this form.";
+            return;
+        }
+
         const originalButtonText = submitButton.textContent;
         submitButton.disabled = true;
         submitButton.textContent = "SENDING...";
