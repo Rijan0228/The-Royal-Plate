@@ -1981,3 +1981,35 @@ h1 em {
     .review-preview-card { padding: 15px; }
     .map-directions-link { margin-top: 16px; }
 }
+
+
+
+/* Brand watermark behind the final menu call-to-action */
+.closing-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.closing-watermark {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: clamp(300px, 43vw, 540px);
+    height: auto;
+    max-width: 88%;
+    transform: translate(-50%, -50%);
+    opacity: 0.20;
+    pointer-events: none;
+    user-select: none;
+}
+.closing-content {
+    position: relative;
+    z-index: 1;
+}
+@media (max-width: 600px) {
+    .closing-watermark {
+        width: min(88vw, 390px);
+        opacity: 0.16;
+    }
+}
