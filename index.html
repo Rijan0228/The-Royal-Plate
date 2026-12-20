@@ -824,14 +824,6 @@
 
         <div class="review-form-wrapper">
 
-            <div class="review-feed-heading">
-                <h3>Guest Notes</h3>
-                <p class="form-description">Reviews submitted here are sent to the project inbox. A preview appears on this device after successful submission; it is not a public review feed.</p>
-            </div>
-            <div class="review-feed" id="review-feed" aria-live="polite">
-                <p class="review-empty">No reviews have been published in this browser yet. Be the first to share an experience.</p>
-            </div>
-
             <h3>Share Your Experience</h3>
 
             <p class="form-description">
@@ -1110,62 +1102,18 @@
 (function () {
     const reviewForm = document.getElementById("review-form");
     const statusMessage = document.getElementById("review-form-status");
-    const reviewFeed = document.getElementById("review-feed");
-    const storageKey = "royalPlateLocalReviewPreviews";
-    if (!reviewForm || !statusMessage || !reviewFeed) return;
+    if (!reviewForm || !statusMessage) return;
 
-    function readReviews() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-            return Array.isArray(saved) ? saved.slice(-6) : [];
-        } catch (error) { return []; }
-    }
-
-    function renderReviews() {
-        const reviews = readReviews();
-        reviewFeed.replaceChildren();
-        if (!reviews.length) {
-            const empty = document.createElement("p");
-            empty.className = "review-empty";
-            empty.textContent = "No reviews have been published in this browser yet. Be the first to share an experience.";
-            reviewFeed.appendChild(empty);
-            return;
-        }
-        reviews.slice().reverse().forEach(function (review) {
-            const card = document.createElement("article");
-            card.className = "review-preview-card";
-            const label = document.createElement("span");
-            label.className = "review-preview-label";
-            label.textContent = "LOCAL PREVIEW";
-            const stars = document.createElement("p");
-            stars.className = "review-preview-stars";
-            stars.textContent = review.rating;
-            const quote = document.createElement("p");
-            quote.className = "review-preview-text";
-            quote.textContent = review.review;
-            const author = document.createElement("strong");
-            author.textContent = review.name;
-            card.append(label, stars, quote, author);
-            reviewFeed.appendChild(card);
-        });
-    }
-
-    renderReviews();
     reviewForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         const submitButton = reviewForm.querySelector('button[type="submit"]');
         if (!submitButton) return;
         if (window.location.protocol === "file:") {
-            statusMessage.textContent = "Please use the published HTTPS website to submit a review. A local file preview cannot send this form.";
+            statusMessage.textContent = "Please use the published HTTPS website to submit a review.";
             return;
         }
 
         const formData = new FormData(reviewForm);
-        const newReview = {
-            name: String(formData.get("name") || "").trim(),
-            rating: String(formData.get("rating") || ""),
-            review: String(formData.get("review") || "").trim()
-        };
         const originalButtonText = submitButton.textContent;
         submitButton.disabled = true;
         submitButton.textContent = "SENDING...";
@@ -1178,14 +1126,8 @@
                 headers: { "Accept": "application/json" }
             });
             if (response.ok) {
-                try {
-                    const reviews = readReviews();
-                    reviews.push(newReview);
-                    localStorage.setItem(storageKey, JSON.stringify(reviews.slice(-6)));
-                } catch (storageError) {}
                 reviewForm.reset();
-                renderReviews();
-                statusMessage.textContent = "Thank you! Your review was sent to the project inbox. A local preview is shown above on this device.";
+                statusMessage.textContent = "Thank you! Your review was sent to the project inbox.";
             } else {
                 statusMessage.textContent = "Sorry, your review could not be sent. Please try again.";
             }
