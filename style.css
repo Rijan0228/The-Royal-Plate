@@ -1898,3 +1898,86 @@ h1 em {
         margin-bottom: 28px;
     }
 }
+
+
+/* =========================================
+   29. REVIEW FEED, DIETARY GUIDE & CONTACT ACTIONS
+========================================= */
+.dietary-legend {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    text-align: center;
+}
+.dietary-tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin: 0 0 12px;
+    padding: 5px 9px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1.1px;
+}
+.dietary-veg { color: #55734b; background: rgba(85, 115, 75, 0.08); }
+.dietary-nonveg { color: #9a5140; background: rgba(154, 81, 64, 0.08); }
+.dietary-check { color: #92713f; background: rgba(195, 161, 107, 0.12); }
+
+.review-feed-heading { margin-bottom: 18px; }
+.review-feed-heading h3 { margin-bottom: 8px; }
+.review-feed { display: grid; gap: 12px; margin: 0 0 32px; }
+.review-empty {
+    padding: 18px;
+    border: 1px dashed rgba(118, 84, 55, 0.4);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+.review-preview-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.32);
+}
+.review-preview-label {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #92713f;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+.review-preview-stars { margin-bottom: 8px; color: #9a7542; font-size: 13px; }
+.review-preview-text { margin-bottom: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.review-preview-card strong { color: var(--espresso); font-family: var(--serif); font-size: 17px; }
+.map-directions-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--walnut);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+}
+.map-directions-link:hover { color: var(--antique-gold); }
+.contact-item a { text-decoration: underline; text-decoration-color: rgba(118,84,55,0.35); text-underline-offset: 3px; }
+
+/* Reserve image space to reduce layout shifts while remote images load. */
+.about-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.gallery-item { overflow: hidden; }
+.gallery-item img { display: block; width: 100%; }
+.signature-image img { aspect-ratio: 16 / 10; }
+.menu-card img { display: block; }
+
+@media (max-width: 760px) {
+    .dietary-legend { font-size: 8px; padding: 0 8px; }
+    .review-preview-card { padding: 15px; }
+    .map-directions-link { margin-top: 16px; }
+}
