@@ -2,7 +2,7 @@
   <circle cx="500" cy="500" r="458" fill="none" stroke="#C3A16B" stroke-width="12"/>
   <circle cx="500" cy="500" r="438" fill="none" stroke="#C3A16B" stroke-width="3" opacity=".72"/>
   <path d="M500 115 l13 25 28 4 -20 20 5 28 -26 -13 -26 13 5 -28 -20 -20 28 -4z" fill="#C3A16B" opacity=".9"/>
-  <text x="500" y="635" text-anchor="middle" fill="#C3A16B" font-family="Baskerville, 'Times New Roman', Georgia, serif" font-size="350" font-weight="600" letter-spacing="-32">RP</text>
+  <text x="500" y="635" text-anchor="middle" fill="#C3A16B" font-family="Baskerville, 'Times New Roman', Georgia, serif" font-size="273" font-weight="600" letter-spacing="-32">RP</text>
   <path d="M300 710 H700" stroke="#C3A16B" stroke-width="4" opacity=".8"/>
   <circle cx="270" cy="710" r="5" fill="#C3A16B"/><circle cx="730" cy="710" r="5" fill="#C3A16B"/>
 </svg>
