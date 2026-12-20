@@ -282,7 +282,7 @@
                     <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fresh Caesar style salad">
                     <div class="menu-card-content">
                         <h4>Caesar Salad</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Caesar Salad" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>Crisp greens, creamy dressing and crunchy toppings.</p>
                         <strong>NPR 350</strong>
                     </div>
@@ -496,7 +496,7 @@
                     <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Chocolate cake">
                     <div class="menu-card-content">
                         <h4>Chocolate Cake</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Chocolate Cake" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>Rich chocolate layers with a smooth chocolate finish.</p>
                         <strong>NPR 320</strong>
                     </div>
@@ -506,7 +506,7 @@
                     <img src="https://www.mensjournal.com/.image/MjE2MjY1MDU2ODAxNzkzNTU1/vanilla-ice-cream-bowl.jpg?ar=16-9&io=1&profile=w1536" alt="Beautiful scoops of vanilla ice cream in a bowl" loading="lazy" decoding="async">
                     <div class="menu-card-content">
                         <h4>Vanilla Ice Cream</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Vanilla Ice Cream" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>Classic creamy vanilla ice cream.</p>
                         <strong>NPR 220</strong>
                     </div>
@@ -516,7 +516,7 @@
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=78" alt="Chocolate brownie squares">
                     <div class="menu-card-content">
                         <h4>Chocolate Brownie</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Chocolate Brownie" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>A soft chocolate treat with a rich flavour.</p>
                         <strong>NPR 280</strong>
                     </div>
@@ -526,7 +526,7 @@
                     <img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Plain_New_York-style_cheesecake.JPG" alt="Cheesecake dessert">
                     <div class="menu-card-content">
                         <h4>Classic Cheesecake</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Classic Cheesecake" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>Silky cheesecake with a delicate biscuit base.</p>
                         <strong>NPR 350</strong>
                     </div>
@@ -539,7 +539,7 @@
                     <img src="https://mrrecette.com/assets/images/1756165904956-hg2y0gmw.jpg" alt="Rich dark chocolate mousse topped with chocolate shavings" loading="lazy" decoding="async">
                     <div class="menu-card-content">
                         <h4>Chocolate Mousse</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Chocolate Mousse" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>A light, airy chocolate dessert finished with cocoa.</p>
                         <strong>NPR 330</strong>
                     </div>
@@ -549,7 +549,7 @@
                     <img src="https://mrcuisto.com/assets/images/1776940157590-pvr0iier.jpg" alt="Silky caramel custard pudding with glossy caramel sauce" loading="lazy" decoding="async">
                     <div class="menu-card-content">
                         <h4>Caramel Custard</h4>
-                        <span class="dietary-tag dietary-check">CHECK INGREDIENTS</span>
+                        <button type="button" class="dietary-tag dietary-check ingredient-trigger" data-ingredient-dish="Caramel Custard" aria-haspopup="dialog">CHECK INGREDIENTS</button>
                         <p>Smooth baked custard with a delicate caramel topping.</p>
                         <strong>NPR 390</strong>
                     </div>
@@ -1200,5 +1200,122 @@
 })();
 </script>
 
+
+<!-- Ingredient details panel -->
+<div class="ingredient-modal" id="ingredient-modal" hidden>
+    <div class="ingredient-panel" role="dialog" aria-modal="true" aria-labelledby="ingredient-title" aria-describedby="ingredient-note">
+        <p class="eyebrow">THE ROYAL PLATE · MENU GUIDE</p>
+        <h2 id="ingredient-title">Dish Ingredients</h2>
+        <p class="ingredient-intro" id="ingredient-intro"></p>
+        <ul class="ingredient-list" id="ingredient-list"></ul>
+        <p class="ingredient-note" id="ingredient-note">These are typical ingredients for this dish. The exact recipe may vary. Please ask about allergens and preparation before ordering.</p>
+        <button type="button" class="button button-gold ingredient-back" id="ingredient-back">← BACK TO MENU</button>
+    </div>
+</div>
+
+<script>
+/* Ingredient guide for menu items marked CHECK INGREDIENTS. */
+(function () {
+    const ingredientData = {
+    "Caesar Salad": [
+        "Romaine lettuce",
+        "Croutons",
+        "Parmesan cheese",
+        "Caesar dressing",
+        "Lemon juice",
+        "Black pepper"
+    ],
+    "Chocolate Cake": [
+        "All-purpose flour",
+        "Cocoa powder",
+        "Sugar",
+        "Eggs",
+        "Milk",
+        "Butter or neutral oil",
+        "Baking powder",
+        "Vanilla extract"
+    ],
+    "Vanilla Ice Cream": [
+        "Milk",
+        "Heavy cream",
+        "Sugar",
+        "Egg yolks",
+        "Vanilla extract"
+    ],
+    "Chocolate Brownie": [
+        "Dark chocolate",
+        "Butter",
+        "Sugar",
+        "Eggs",
+        "All-purpose flour",
+        "Cocoa powder",
+        "Salt"
+    ],
+    "Classic Cheesecake": [
+        "Cream cheese",
+        "Sugar",
+        "Eggs",
+        "Sour cream",
+        "Vanilla extract",
+        "Crushed biscuits",
+        "Melted butter"
+    ],
+    "Chocolate Mousse": [
+        "Dark chocolate",
+        "Heavy cream",
+        "Eggs or an egg-free cream base",
+        "Sugar",
+        "Vanilla extract"
+    ],
+    "Caramel Custard": [
+        "Milk",
+        "Eggs",
+        "Sugar",
+        "Vanilla extract"
+    ]
+};
+    const modal = document.getElementById("ingredient-modal");
+    const title = document.getElementById("ingredient-title");
+    const intro = document.getElementById("ingredient-intro");
+    const list = document.getElementById("ingredient-list");
+    const backButton = document.getElementById("ingredient-back");
+    let lastTrigger = null;
+
+    function closeIngredients() {
+        modal.hidden = true;
+        document.body.classList.remove("ingredient-modal-open");
+        if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll(".ingredient-trigger").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const dish = button.dataset.ingredientDish;
+            const items = ingredientData[dish];
+            if (!items) return;
+
+            lastTrigger = button;
+            title.textContent = dish;
+            intro.textContent = "Typical ingredients used to prepare " + dish + ":";
+            list.replaceChildren();
+            items.forEach(function (item) {
+                const li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+            modal.hidden = false;
+            document.body.classList.add("ingredient-modal-open");
+            backButton.focus();
+        });
+    });
+
+    backButton.addEventListener("click", closeIngredients);
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeIngredients();
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) closeIngredients();
+    });
+})();
+</script>
 </body>
 </html>
