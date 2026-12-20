@@ -2,7 +2,7 @@
   <circle cx="300" cy="205" r="127" fill="none" stroke="#C3A16B" stroke-width="5"/>
   <circle cx="300" cy="205" r="120" fill="none" stroke="#C3A16B" stroke-width="1.8" opacity=".8"/>
   <path d="M300 104 l5 10 11 2 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -2z" fill="#C3A16B"/>
-  <text x="300" y="254" text-anchor="middle" fill="#C3A16B" font-family="Baskerville, 'Times New Roman', Georgia, serif" font-size="116" font-weight="600" letter-spacing="-12">RP</text>
+  <text x="300" y="254" text-anchor="middle" fill="#C3A16B" font-family="Baskerville, 'Times New Roman', Georgia, serif" font-size="90" font-weight="600" letter-spacing="-12">RP</text>
   <path d="M220 277 H380" stroke="#C3A16B" stroke-width="2" opacity=".8"/>
   <text x="300" y="418" text-anchor="middle" fill="#F0E5D3" font-family="Georgia,serif" font-size="36" letter-spacing="8">THE ROYAL PLATE</text>
   <text x="300" y="462" text-anchor="middle" fill="#C3A16B" font-family="Georgia,serif" font-style="italic" font-size="21">Luxury Isn't Poured — It's Plated.</text>
