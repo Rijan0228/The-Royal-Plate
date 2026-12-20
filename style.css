@@ -1929,32 +1929,6 @@ h1 em {
 .dietary-nonveg { color: #9a5140; background: rgba(154, 81, 64, 0.08); }
 .dietary-check { color: #92713f; background: rgba(195, 161, 107, 0.12); }
 
-.review-feed-heading { margin-bottom: 18px; }
-.review-feed-heading h3 { margin-bottom: 8px; }
-.review-feed { display: grid; gap: 12px; margin: 0 0 32px; }
-.review-empty {
-    padding: 18px;
-    border: 1px dashed rgba(118, 84, 55, 0.4);
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8;
-}
-.review-preview-card {
-    padding: 18px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.32);
-}
-.review-preview-label {
-    display: inline-block;
-    margin-bottom: 9px;
-    color: #92713f;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-}
-.review-preview-stars { margin-bottom: 8px; color: #9a7542; font-size: 13px; }
-.review-preview-text { margin-bottom: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
-.review-preview-card strong { color: var(--espresso); font-family: var(--serif); font-size: 17px; }
 .map-directions-link {
     display: inline-flex;
     align-items: center;
@@ -1978,7 +1952,6 @@ h1 em {
 
 @media (max-width: 760px) {
     .dietary-legend { font-size: 8px; padding: 0 8px; }
-    .review-preview-card { padding: 15px; }
     .map-directions-link { margin-top: 16px; }
 }
 
