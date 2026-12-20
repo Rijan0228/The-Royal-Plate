@@ -2013,3 +2013,91 @@ h1 em {
         opacity: 0.16;
     }
 }
+
+
+/* =========================================
+   INGREDIENT CHECK BUTTONS & MENU PANEL
+========================================= */
+.ingredient-trigger {
+    appearance: none;
+    border: 1px solid #92713f;
+    cursor: pointer;
+    font: inherit;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.ingredient-trigger:hover,
+.ingredient-trigger:focus-visible {
+    color: #fff;
+    background: #92713f;
+    transform: translateY(-1px);
+}
+.ingredient-modal[hidden] { display: none; }
+.ingredient-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(22, 14, 9, .78);
+    backdrop-filter: blur(5px);
+}
+.ingredient-panel {
+    width: min(100%, 520px);
+    max-height: min(85vh, 720px);
+    overflow-y: auto;
+    padding: clamp(25px, 6vw, 42px);
+    border: 1px solid var(--antique-gold);
+    background: var(--cream);
+    box-shadow: 0 24px 70px rgba(0,0,0,.35);
+}
+.ingredient-panel h2 {
+    margin: 8px 0 12px;
+    color: var(--espresso);
+    font-family: var(--serif);
+    font-size: clamp(32px, 7vw, 46px);
+}
+.ingredient-intro,
+.ingredient-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+.ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+.ingredient-list li {
+    position: relative;
+    padding: 0 0 9px 17px;
+    border-bottom: 1px solid var(--border);
+    color: var(--espresso);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.ingredient-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--antique-gold);
+}
+.ingredient-note {
+    padding: 12px 14px;
+    border-left: 2px solid var(--antique-gold);
+    background: rgba(195,161,107,.10);
+    font-size: 10px;
+}
+.ingredient-back {
+    margin-top: 22px;
+    border: 0;
+    cursor: pointer;
+}
+body.ingredient-modal-open { overflow: hidden; }
+@media (max-width: 420px) {
+    .ingredient-list { grid-template-columns: 1fr; }
+    .ingredient-panel { padding: 25px 20px; }
+}
