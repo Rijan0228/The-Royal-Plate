@@ -1066,6 +1066,7 @@ h1 em {
 
     .navigation {
         position: absolute;
+        z-index: 1001;
         top: 75px;
         left: 0;
         width: 100%;
@@ -1078,7 +1079,9 @@ h1 em {
         gap: 0;
         max-height: 0;
         overflow: hidden;
-        transition: max-height 0.4s ease, padding 0.4s ease;
+        visibility: hidden;
+        pointer-events: none;
+        transition: max-height 0.4s ease, padding 0.4s ease, visibility 0s linear 0.4s;
     }
 
     .navigation a {
@@ -1096,6 +1099,9 @@ h1 em {
         max-height: 500px;
         padding-top: 10px;
         padding-bottom: 15px;
+        visibility: visible;
+        pointer-events: auto;
+        transition: max-height 0.4s ease, padding 0.4s ease, visibility 0s;
     }
 
     .menu-toggle:focus-visible + .menu-icon {
